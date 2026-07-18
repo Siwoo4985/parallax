@@ -1,7 +1,7 @@
 """Provider adapters: one class per model family, one interface.
 
 Real providers import their SDKs lazily, so importing this package never
-requires ``anthropic`` or ``openai`` to be installed.
+requires ``anthropic``, ``openai``, or ``google-generativeai`` to be installed.
 """
 
 from __future__ import annotations
@@ -9,7 +9,13 @@ from __future__ import annotations
 from .base import Provider
 from .mock import MockProvider
 
-__all__ = ["Provider", "MockProvider", "AnthropicProvider", "OpenAIProvider"]
+__all__ = [
+    "Provider",
+    "MockProvider",
+    "AnthropicProvider",
+    "OpenAIProvider",
+    "GeminiProvider",
+]
 
 
 def __getattr__(name: str):  # noqa: D401 - lazy attribute loader
@@ -22,4 +28,8 @@ def __getattr__(name: str):  # noqa: D401 - lazy attribute loader
         from .openai import OpenAIProvider
 
         return OpenAIProvider
+    if name == "GeminiProvider":
+        from .gemini import GeminiProvider
+
+        return GeminiProvider
     raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
